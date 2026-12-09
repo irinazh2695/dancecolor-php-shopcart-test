@@ -11,5 +11,18 @@ namespace app\models;
  */
 class Delivery extends \yii\db\ActiveRecord
 {
+	const TYPE_BASIC = 'basic';
+	const TYPE_EXPRESS = 'express';
 
+	/**
+	 * Стоимость доставки для заказа.
+	 */
+	public function count(int $productsTotal): int
+	{
+		if ($this->free_min_amount !== null && $productsTotal >= $this->free_min_amount) {
+			return 0;
+		}
+
+		return $this->price;
+	}
 }
