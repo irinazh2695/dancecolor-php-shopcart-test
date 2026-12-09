@@ -134,6 +134,26 @@
 - `promocode` (string|null): промокод, введенный пользователем, `null` если не введен;
 - `delivery` (int): id выбранной доставки.
 
+Пример 1:
+```json
+{
+  "user_id": 111,
+  "products": [{"id": 1, "quantity": 1}, {"id": 3, "quantity": 2}, {"id": 5, "quantity": 3}],
+  "promocode": null,
+  "delivery": 0
+}
+```
+
+Пример 2:
+```json
+{
+  "user_id": null,
+  "products": [{"id": 2, "quantity": 1}],
+  "promocode": "SALE30",
+  "delivery": 2
+}
+```
+
 ## Техническое задание
 
 Нужно написать небольшой сервис, который считает корзину интернет-магазина. Доступы к нашим системам не понадобятся.
