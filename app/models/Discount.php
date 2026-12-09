@@ -10,7 +10,7 @@ namespace app\models;
  * @property string|null $start_datetime Дата начала действия; `null` если действует бессрочно
  * @property string|null $end_datetime Дата окончания действия; `null` если действует бессрочно
  */
-class Discount
+class Discount extends \yii\db\ActiveRecord
 {
 
 }

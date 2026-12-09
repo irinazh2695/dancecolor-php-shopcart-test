@@ -7,7 +7,7 @@ namespace app\models;
  * @property int $product_id
  * @property int $category_id
  */
-class Catalog
+class Catalog extends \yii\db\ActiveRecord
 {
 
 }

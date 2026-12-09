@@ -9,7 +9,7 @@ namespace app\models;
  * @property bool $is_visible
  * @property int $seller_id
  */
-class Product
+class Product extends \yii\db\ActiveRecord
 {
 
 }

@@ -34,3 +34,6 @@ phpunit.phar
 
 #vagrant folder
 /.vagrant
+
+# local configs
+/app/config/*.local.php

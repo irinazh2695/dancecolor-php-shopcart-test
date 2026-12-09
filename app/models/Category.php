@@ -8,7 +8,7 @@ namespace app\models;
  * @property string $name
  * @property bool $is_visible
  */
-class Category
+class Category extends \yii\db\ActiveRecord
 {
 
 }
