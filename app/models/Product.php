@@ -11,7 +11,7 @@ use yii\db\ActiveQuery;
  * @property bool $is_visible
  * @property int $seller_id
  * 
- * @property-read Category[] $categories {@link Product::getCategories()}
+ * @property-read Catalog[] $categories {@link Product::getCategories()}
  */
 class Product extends \yii\db\ActiveRecord
 {
