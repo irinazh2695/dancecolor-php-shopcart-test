@@ -152,6 +152,7 @@ class CartController extends Controller
 		$productsTotal = 0;
 
 		foreach ($quantities as $productId => $quantity) {
+			/** @var Product|null $product */
 			$product = Product::find()
 				->where(['id' => $productId, 'is_visible' => true])
 				->with('categories.category')
@@ -184,11 +185,11 @@ class CartController extends Controller
 			$linePrice      = $discountedUnit * $quantity;
 
 			$lines[] = [
-				'product_id'        => (int)$product->id,
+				'product_id'        => $product->id,
 				'name'              => $product->name,
-				'seller_id'         => (int)$product->seller_id,
+				'seller_id'         => $product->seller_id,
 				'quantity'          => $quantity,
-				'unit_price'        => (int)$product->price,
+				'unit_price'        => $product->price,
 				'discount_percent'  => $percent,
 				'price'             => $linePrice,
 			];
