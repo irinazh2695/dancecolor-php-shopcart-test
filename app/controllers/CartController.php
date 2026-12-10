@@ -26,7 +26,7 @@ class CartController extends Controller
 	private const REGISTERED_DISCOUNT_PERCENT = 5;
 
 	/** id товара, который выдаётся как подарок за заказ */
-	private const GIFT_PRODUCT_ID = 1;
+	private const GIFT_PRODUCT_ID = 11;
 
 	/** Минимальная сумма товаров (со скидками, без доставки) для получения подарка, руб. */
 	private const GIFT_MIN_AMOUNT = 3000;
