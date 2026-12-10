@@ -12,7 +12,7 @@ class m261209_081415_create_tables_initial extends Migration
 		$this->createTable('user', [
 			'id' => $this->primaryKey(),
 			'email' => $this->string(100)->null(),
-			'phone' => $this->integer(20)->null(),
+			'phone' => $this->string(20)->null(),
 		]);
 
 		$this->createTable('category', [
