@@ -82,12 +82,23 @@ class CartController extends Controller
 		$deliveryPrice = $delivery->count($productsTotal);
 
 		return [
-			'items' => $lines,
-			'gift'  => $this->resolveGift($productsTotal),
-			'items_total' => $productsTotal,
+			'items'    => $lines,
+			'gift'     => $this->resolveGift($productsTotal),
+			'delivery' => [
+				'id'          => $delivery->id,
+				'type'        => $delivery->type,
+				'provider_id' => $delivery->provider_id,
+				'price'       => $deliveryPrice,
+				'is_free'     => $deliveryPrice === 0,
+			],
+			'promocode'   => $promocode === null ? null : [
+				'code'    => $promocode->code,
+				'percent' => (float)$promocode->value,
+			],
+			'items_total'    => $productsTotal,
 			'delivery_price' => $deliveryPrice,
-			'total'       => $productsTotal + $deliveryPrice,
-			'payments'    => $this->buildPayments($lines, $delivery, $deliveryPrice),
+			'total'          => $productsTotal + $deliveryPrice,
+			'payments'       => $this->buildPayments($lines, $delivery, $deliveryPrice),
 		];
 	}
 
