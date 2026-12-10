@@ -22,7 +22,7 @@ class Promocode extends \yii\db\ActiveRecord
 	 * Если промокод введён, но не существует, неактивен или истёк — ошибка 422.
 	 * Проверку amount_min делает контроллер, когда известна сумма товаров.
 	 */
-	public static function findActive(string $code, DateTimeImmutable $now): ?self
+	public static function findActive(?string $code, DateTimeImmutable $now): ?Promocode
 	{
 		if ($code === null) {
 			return null;
