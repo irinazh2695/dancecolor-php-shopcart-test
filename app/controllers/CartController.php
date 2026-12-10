@@ -93,7 +93,7 @@ class CartController extends Controller
 			],
 			'promocode'   => $promocode === null ? null : [
 				'code'    => $promocode->code,
-				'percent' => (float)$promocode->value,
+				'percent' => $promocode->value,
 			],
 			'items_total'    => $productsTotal,
 			'delivery_price' => $deliveryPrice,
