@@ -59,7 +59,7 @@ class m261209_081415_create_tables_initial extends Migration
 			'provider_id' => $this->integer()->notNull(),
 			'type' => $this->string(100)->notNull(),
 			'price' => $this->integer()->unsigned()->notNull(),
-			'amount_min' => $this->integer()->unsigned()->null()->defaultValue(0),
+			'free_min_amount' => $this->integer()->unsigned()->null()->defaultValue(0),
 		]);
 
 		$this->createTable('seller', [
