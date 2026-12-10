@@ -32,6 +32,9 @@ phpunit.phar
 /app/tests/_output/*
 /app/tests/_support/_generated
 
+# http tests
+/tests/http/http-client.private.env.json
+
 #vagrant folder
 /.vagrant
 

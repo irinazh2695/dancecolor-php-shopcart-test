@@ -1,0 +1,386 @@
+### 1. Guest, no discounts
+# Expected: total 2089, payments [{seller:1, amount:1890}, {seller:2, amount:199}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 6,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 2. Registered, discount from parent category
+# Expected: 15% (10% category + 5% registered), total 2616, payments [{1: 2616}, {2: 0}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "products": [
+    {
+      "id": 1,
+      "quantity": 1
+    }
+  ],
+  "delivery": 1
+}
+
+### 3. Registered, promocode no limit, gift, free delivery
+# Expected: 25% (10% category + 5% registered + 10% promocode), total 4186,
+# gift, delivery free (4186 >= 3000), payments [{1: 4186}, {2: 0}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "NEWYEAR10",
+  "products": [
+    {
+      "id": 3,
+      "quantity": 2
+    }
+  ],
+  "delivery": 3
+}
+
+### 4. Promocode min amount not reached (422)
+# Expected: Error 422, products total 846 < 10000
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "BIGSALE20",
+  "products": [
+    {
+      "id": 4,
+      "quantity": 1
+    }
+  ],
+  "delivery": 4
+}
+
+### 5. Same order without promocode (Registered, same deliverer)
+# Expected: total 1745 (846 + express 899), payments [{1: 0}, {2: 1745}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "products": [
+    {
+      "id": 4,
+      "quantity": 1
+    }
+  ],
+  "delivery": 4
+}
+
+### 6. Registered, promocode min amount passed, free delivery, gift
+# Expected: 35% (10% category + 5% registered + 20% promocode), total 10370,
+# delivery free (>= 5000), gift present, payments [{1: 0}, {2: 10370}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "BIGSALE20",
+  "products": [
+    {
+      "id": 2,
+      "quantity": 5
+    }
+  ],
+  "delivery": 1
+}
+
+### 7. Expired promocode (422)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "OLDPROMO15",
+  "products": [
+    {
+      "id": 3,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 8. Inactive promocode (422)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "OFF10",
+  "products": [
+    {
+      "id": 3,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 9. Express delivery ignores free threshold
+# Expected: total 14459 (13560 + express 899), despite 13560 >= 10000,
+# payments [{1: 899}, {2: 13560}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "products": [
+    {
+      "id": 2,
+      "quantity": 5
+    }
+  ],
+  "delivery": 4
+}
+
+### 10. Guest, below free delivery threshold
+# Expected: total 3169 (2970 + 199), 2970 < 3000, payments [{1: 0}, {2: 3169}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 4,
+      "quantity": 2
+    },
+    {
+      "id": 8,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 11. Guest, free delivery, two sellers
+# Expected: total 3422 (2232 + 1190), delivery free (>= 3000),
+# payments [{1: 2232}, {2: 1190}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 9,
+      "quantity": 1
+    },
+    {
+      "id": 8,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 12. Guest, paid delivery by seller 1, goods from both sellers
+# Expected: total 3921 (3422 + 499), payments [{1: 2731}, {2: 1190}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 9,
+      "quantity": 1
+    },
+    {
+      "id": 8,
+      "quantity": 1
+    }
+  ],
+  "delivery": 1
+}
+
+### 13. Guest, product in multiple categories, max discount not sum
+# Expected: 15% (max of 10% and 15%), total 871 (672 + 199),
+# payments [{1: 0}, {2: 871}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 10,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 14. Hidden category, its discount does not apply
+# Run first: UPDATE {{%category}} SET is_visible = 0 WHERE id = 12;
+# Expected: 10% (from category 11), total 910 (711 + 199), payments [{1: 0}, {2: 910}]
+# After run: UPDATE {{%category}} SET is_visible = 1 WHERE id = 12;
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 10,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 15. Registered, expired category discount ignored
+# Expected: 5% (registered only, discount on "БАДы" expired), total 855 (656 + 199),
+# payments [{1: 855}, {2: 0}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "products": [
+    {
+      "id": 5,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 16. Registered, gift present, paid delivery
+# Expected: total 4685 (4186 + 499), 4186 < 5000, gift present,
+# payments [{1: 4685}, {2: 0}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "promocode": "NEWYEAR10",
+  "products": [
+    {
+      "id": 3,
+      "quantity": 2
+    }
+  ],
+  "delivery": 1
+}
+
+### 17. Empty products (400)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [],
+  "delivery": 3
+}
+
+### 18. Missing quantity in product item (400)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 6
+    }
+  ],
+  "delivery": 3
+}
+
+### 19. Zero quantity (400)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 1,
+      "quantity": 0
+    }
+  ],
+  "delivery": 3
+}
+
+### 20. Product not found (404)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 999,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 21. Missing delivery (400)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 6,
+      "quantity": 1
+    }
+  ]
+}
+
+### 22. Delivery not found (404)
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": null,
+  "products": [
+    {
+      "id": 6,
+      "quantity": 1
+    }
+  ],
+  "delivery": 99
+}
+
