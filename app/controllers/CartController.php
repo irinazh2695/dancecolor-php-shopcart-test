@@ -84,16 +84,6 @@ class CartController extends Controller
 		return [
 			'items' => $lines,
 			'gift'  => $this->resolveGift($productsTotal),
-			'delivery' => [
-				'id'          => $delivery->id,
-				'type'        => $delivery->type,
-				'provider_id' => $delivery->provider_id,
-				'price'       => $deliveryPrice,
-				'is_free'     => $deliveryPrice === 0,
-			],
-			'promocode'   => $promocode === null
-				? null
-				: ['code' => $promocode->code, 'percent' => (float)$promocode->value],
 			'items_total' => $productsTotal,
 			'delivery_price' => $deliveryPrice,
 			'total'       => $productsTotal + $deliveryPrice,
@@ -242,7 +232,6 @@ class CartController extends Controller
 		return [
 			'product_id' => $gift->id,
 			'name'       => $gift->name,
-			'price'      => 0,
 		];
 	}
 }
