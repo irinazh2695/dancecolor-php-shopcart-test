@@ -21,7 +21,7 @@ class m261210_142628_insert_seller_delivery_user extends Migration
 				[1, 1, 'basic', 499,  5000],
 				[2, 1, 'express', 1199, null],
 				[3, 2, 'basic', 199,  3000],
-				[4, 2, 'express', 899,  10000], // порог задан специально: экспресс его игнорирует
+				[4, 2, 'express', 899, null],
 			]
 		);
 
