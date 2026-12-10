@@ -23,7 +23,7 @@ class CartController extends Controller
 	private const TZ = 'Europe/Moscow';
 
 	/** Скидка зарегистрированного покупателя, % */
-	private const REGISTERED_DISCOUNT_PERCENT = 5.0;
+	private const REGISTERED_DISCOUNT_PERCENT = 5;
 
 	/** id товара, который выдаётся как подарок за заказ */
 	private const GIFT_PRODUCT_ID = 1;
@@ -71,7 +71,7 @@ class CartController extends Controller
 		[$lines, $productsTotal] = $this->buildLines($quantities, $user, $promocode, $now);
 
 		// Минимальная сумма для промокода — сумма товаров со всеми скидками, без доставки.
-		if ($promocode !== null && $productsTotal < (float)$promocode->amount_min) {
+		if ($promocode !== null && (int)$productsTotal < $promocode->amount_min) {
 			throw new UnprocessableEntityHttpException(sprintf(
 				'Промокод «%s» действует для заказов от %s руб.',
 				$promocode->code,
@@ -135,7 +135,7 @@ class CartController extends Controller
 		?Promocode $promocode,
 		DateTimeImmutable $now
 	): array {
-		$promoPercent = $promocode !== null ? (float)$promocode->value : 0.0;
+		$promoPercent = $promocode !== null ? $promocode->value : 0;
 
 		$lines = [];
 		$productsTotal = 0;
@@ -152,7 +152,7 @@ class CartController extends Controller
 			// Лучшая скидка по категориям товара (с учётом вложенности).
 			// Акции между собой не суммируются, но скидка зарегистрированного
 			// и промокод суммируются с ними.
-			$categoryPercent = 0.0;
+			$categoryPercent = 0;
 			foreach ($product->categories as $catalog) {
 				if ($catalog->category !== null) {
 					$categoryPercent = max(
@@ -163,9 +163,9 @@ class CartController extends Controller
 			}
 
 			$percent = min(
-				100.0,
+				100,
 				$categoryPercent
-				+ ($user !== null ? self::REGISTERED_DISCOUNT_PERCENT : 0.0)
+				+ ($user !== null ? self::REGISTERED_DISCOUNT_PERCENT : 0)
 				+ $promoPercent
 			);
 

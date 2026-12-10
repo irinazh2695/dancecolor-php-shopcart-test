@@ -22,7 +22,7 @@ class Discount extends \yii\db\ActiveRecord
 	 * Результат кешируется на время запроса: findForCategory вызывает этот
 	 * метод для каждой категории каждого товара, но запрос к БД выполняется один.
 	 *
-	 * @return array<int, float> [category_id => максимальный процент]
+	 * @return array<int, int> [category_id => максимальный процент]
 	 */
 	public static function findActiveAll(DateTimeImmutable $now): array
 	{
@@ -50,7 +50,7 @@ class Discount extends \yii\db\ActiveRecord
 			}
 
 			$id = $discount->category_id;
-			$map[$id] = max($map[$id] ?? 0.0, (float)$discount->value);
+			$map[$id] = max($map[$id] ?? 0.0, $discount->value);
 		}
 
 		return $cache[$key] = $map;
@@ -60,7 +60,7 @@ class Discount extends \yii\db\ActiveRecord
 	 * Максимальная действующая скидка для категории и её видимых предков
 	 * (акция категории распространяется на вложенные категории).
 	 */
-	public static function findForCategory(Category $category, DateTimeImmutable $now): float
+	public static function findForCategory(Category $category, DateTimeImmutable $now): int
 	{
 		$map = self::findActiveAll($now);
 
@@ -71,7 +71,7 @@ class Discount extends \yii\db\ActiveRecord
 		while ($current !== null && !isset($seen[$current->id])) {
 			$seen[$current->id] = true;
 			if ((int)$current->is_visible === 1) {
-				$percent = max($percent, $map[(int)$current->id] ?? 0.0);
+				$percent = max($percent, $map[$current->id] ?? 0);
 			}
 			$current = $current->parent;
 		}
