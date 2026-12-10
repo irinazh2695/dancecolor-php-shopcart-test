@@ -28,7 +28,7 @@ $config = [
 			'charset' => 'UTF-8',
 		],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+			'class' => YII_ENV_PROD ? \yii\caching\FileCache::class : \yii\caching\DummyCache::class,
         ],
         'user' => [
             'identityClass' => 'app\models\User',
