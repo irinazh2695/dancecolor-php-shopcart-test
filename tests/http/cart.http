@@ -260,7 +260,7 @@ Content-Type: application/json
 
 ### 15. Registered, expired category discount ignored
 # Expected: 5% (registered only, discount on "БАДы" expired), total 855 (656 + 199),
-# payments [{1: 855}, {2: 0}]
+# payments [{1: 656}, {2: 199}]
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -276,7 +276,7 @@ Content-Type: application/json
   "delivery": 3
 }
 
-### 16. Registered, gift present, paid delivery
+### 16. Registered, discount on parent category, gift present, paid delivery
 # Expected: total 4685 (4186 + 499), 4186 < 5000, gift present,
 # payments [{1: 4685}, {2: 0}]
 
