@@ -33,7 +33,7 @@
 
 Файл с тестовыми запросами: `/tests/http/cart.http`.
 
-Перед запуском:
+**Перед запуском:**
 1. Скопировать файл `/tests/http/http-client.private.env.example.json`, и переименовать его в `/tests/http/http-client.private.env.json`.
 2. В файле `/tests/http/http-client.private.env.json` в параметр `HOST` вписать адрес вашего локального домена для этого проекта, в таком же формате, как в файле example.
 
