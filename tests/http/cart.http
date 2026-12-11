@@ -295,7 +295,24 @@ Content-Type: application/json
   "delivery": 1
 }
 
-### 17. Empty products (400)
+### 17. User not found, no discounts
+# Expected: handling as guest, total 2089, payments [{seller:1, amount:1890}, {seller:2, amount:199}]
+
+POST {{HOST}}/{{URL_CART}}
+Content-Type: application/json
+
+{
+  "user_id": 99,
+  "products": [
+    {
+      "id": 6,
+      "quantity": 1
+    }
+  ],
+  "delivery": 3
+}
+
+### 18. Empty products (400)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -306,7 +323,7 @@ Content-Type: application/json
   "delivery": 3
 }
 
-### 18. Missing quantity in product item (400)
+### 19. Missing quantity in product item (400)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -321,7 +338,7 @@ Content-Type: application/json
   "delivery": 3
 }
 
-### 19. Zero quantity (400)
+### 20. Zero quantity (400)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -337,7 +354,7 @@ Content-Type: application/json
   "delivery": 3
 }
 
-### 20. Product not found (404)
+### 21. Product not found (404)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -353,7 +370,7 @@ Content-Type: application/json
   "delivery": 3
 }
 
-### 21. Missing delivery (400)
+### 22. Missing delivery (400)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -368,7 +385,7 @@ Content-Type: application/json
   ]
 }
 
-### 22. Delivery not found (404)
+### 23. Delivery not found (404)
 
 POST {{HOST}}/{{URL_CART}}
 Content-Type: application/json
@@ -383,4 +400,3 @@ Content-Type: application/json
   ],
   "delivery": 99
 }
-
